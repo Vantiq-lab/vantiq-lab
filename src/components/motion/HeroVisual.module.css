@@ -1,0 +1,295 @@
+/* Hero system graphic. See HeroVisual.tsx for the construction notes.
+   Sizes are in container-query units so the whole figure scales as one. */
+
+.visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+  /* Fade the figure into the page, more strongly on the side nearest the copy. */
+  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+}
+
+/* --- Static atmosphere --------------------------------------------------- */
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 8cqw 8cqw;
+  background-position: center;
+  mask-image: radial-gradient(closest-side, #000 20%, transparent 92%);
+}
+
+.glow {
+  position: absolute;
+  inset: 6%;
+  background: radial-gradient(closest-side, rgb(141 168 255 / 0.17), transparent 72%);
+}
+
+.floor {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 56cqw;
+  height: 24cqw;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgb(184 243 107 / 0.2), transparent 74%);
+}
+
+.rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.caption {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.42);
+}
+
+/* --- Layer stack ---------------------------------------------------------- */
+
+.stack {
+  position: absolute;
+  inset: 0;
+}
+
+.level {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: translate3d(0, var(--lift), 0);
+}
+
+.level[data-level="top"] {
+  --lift: -11cqw;
+}
+
+.level[data-level="mid"] {
+  --lift: 0cqw;
+}
+
+.level[data-level="base"] {
+  --lift: 11cqw;
+}
+
+/* A square laid flat on the ground plane: the classic isometric tile. The
+   offset shadow sits directly below it on screen and reads as its thickness. */
+.plate {
+  position: absolute;
+  left: -15cqw;
+  top: -15cqw;
+  width: 30cqw;
+  height: 30cqw;
+  border-radius: 2.2cqw;
+  transform: rotateX(60deg) rotateZ(45deg);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  background: linear-gradient(135deg, rgb(28 35 44 / 0.94), rgb(15 19 24 / 0.9));
+  box-shadow:
+    1.1cqw 1.1cqw 0 -1px #0b0e12,
+    1.1cqw 1.1cqw 0 0 rgb(255 255 255 / 0.16);
+}
+
+.level[data-level="base"] .plate {
+  scale: 1.16;
+  border-style: dashed;
+  border-color: rgb(255 255 255 / 0.2);
+  background: rgb(16 20 25 / 0.55);
+  box-shadow: none;
+}
+
+.level[data-level="mid"] .plate {
+  border-color: rgb(141 168 255 / 0.42);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.09) 0 1px,
+      transparent 1px 2.5cqw
+    ),
+    linear-gradient(135deg, rgb(24 30 40 / 0.96), rgb(14 18 24 / 0.94));
+}
+
+.level[data-level="top"] .plate {
+  border-color: rgb(255 255 255 / 0.38);
+  background:
+    radial-gradient(rgb(255 255 255 / 0.3) 0.07cqw, transparent 0.14cqw) 0 0 / 2.4cqw 2.4cqw,
+    linear-gradient(135deg, #222a34, #12171d);
+}
+
+.core {
+  position: absolute;
+  inset: 33%;
+  border-radius: 0.9cqw;
+  border: 1px solid var(--color-accent);
+  background: rgb(184 243 107 / 0.16);
+  box-shadow:
+    0 0 3.2cqw rgb(184 243 107 / 0.5),
+    inset 0 0 1.6cqw rgb(184 243 107 / 0.35);
+}
+
+/* --- Orbiting nodes ------------------------------------------------------- */
+
+.orbits {
+  position: absolute;
+  inset: 0;
+}
+
+/* An invisible circle on the ground plane that carries one node around. */
+.carrier {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--r) * 2cqw);
+  height: calc(var(--r) * 2cqw);
+  margin-left: calc(var(--r) * -1cqw);
+  margin-top: calc(var(--r) * -1cqw);
+  transform-style: preserve-3d;
+  transform: rotateX(60deg) rotateZ(var(--phase));
+}
+
+/* Undoes the carrier's rotation so the dot always faces the viewer. */
+.node {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotateZ(calc(var(--phase) * -1)) rotateX(-60deg);
+}
+
+.dot {
+  position: absolute;
+  left: calc(var(--size) / -2);
+  top: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.9);
+  opacity: var(--depth-o);
+  transform: scale(var(--depth-s));
+}
+
+.carrier[data-tone="accent"] .dot {
+  background: var(--color-accent);
+  box-shadow: 0 0 1.25rem 0.125rem rgb(184 243 107 / 0.6);
+}
+
+.carrier[data-tone="signal"] .dot {
+  background: var(--color-accent-2);
+  box-shadow: 0 0 1rem 0.125rem rgb(141 168 255 / 0.55);
+}
+
+/* Thin line from the centre of the system out to the node. */
+.spoke {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: linear-gradient(to right, transparent 34%, rgb(184 243 107 / 0.55));
+}
+
+.carrier[data-tone="signal"] .spoke {
+  background: linear-gradient(to right, transparent 34%, rgb(141 168 255 / 0.5));
+}
+
+/* --- Motion --------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .carrier {
+    animation: orbit var(--dur) linear infinite var(--dir);
+  }
+
+  .node {
+    animation: face-viewer var(--dur) linear infinite var(--dir);
+  }
+
+  .dot {
+    animation: depth var(--dur) ease-in-out infinite var(--dir);
+    animation-delay: var(--depth-delay);
+  }
+
+  /* The outer layers drift apart and back: an exploded view, breathing. Slow
+     and small, well clear of the frequencies that cause discomfort. */
+  .level[data-level="top"],
+  .level[data-level="base"] {
+    animation: breathe 18s ease-in-out infinite alternate;
+  }
+
+  .floor {
+    animation: pulse 9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotateX(60deg) rotateZ(var(--phase));
+  }
+  to {
+    transform: rotateX(60deg) rotateZ(calc(var(--phase) + 360deg));
+  }
+}
+
+@keyframes face-viewer {
+  from {
+    transform: rotateZ(calc(var(--phase) * -1)) rotateX(-60deg);
+  }
+  to {
+    transform: rotateZ(calc(var(--phase) * -1 - 360deg)) rotateX(-60deg);
+  }
+}
+
+/* Keyframe position maps to angle around the ring: 25% is nearest the viewer,
+   75% is farthest. */
+@keyframes depth {
+  0%,
+  50%,
+  100% {
+    opacity: 0.61;
+    transform: scale(0.91);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  75% {
+    opacity: 0.22;
+    transform: scale(0.62);
+  }
+}
+
+@keyframes breathe {
+  from {
+    transform: translate3d(0, var(--lift), 0);
+  }
+  to {
+    transform: translate3d(0, calc(var(--lift) * 1.3), 0);
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
