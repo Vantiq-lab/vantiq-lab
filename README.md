@@ -1,7 +1,7 @@
 # Vantiq Lab website
 
 Marketing site for Vantiq Lab, the independent technology product company behind
-[Potlly](https://potlly.com) and [Potlly for Business](https://potlly.com/business).
+[Potlly](https://potlly.com) and [Potlly for Business](https://business.potlly.com).
 One landing page, statically exported.
 
 Next.js 16 (App Router, static export) · React 19 · TypeScript · Tailwind CSS 4.
