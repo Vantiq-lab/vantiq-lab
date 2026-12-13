@@ -10,7 +10,7 @@
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://vantiqlab.com";
 
 /** Public contact address used by the closing call to action. */
-const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@vantiqlab.com";
+const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@vantiqlab.xyz";
 
 export const site = {
   name: "Vantiq Lab",
