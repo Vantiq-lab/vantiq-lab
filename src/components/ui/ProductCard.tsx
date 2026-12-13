@@ -38,6 +38,7 @@ function ImagePanel({ visual }: { visual: ImageVisual }) {
         alt={visual.alt}
         loading="lazy"
         sizes="(min-width: 1024px) 720px, 100vw"
+        style={visual.position ? { objectPosition: visual.position } : undefined}
       />
     </div>
   );
