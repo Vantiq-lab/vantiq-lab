@@ -26,6 +26,19 @@ export type ImageVisual = {
   alt: string;
 };
 
+/**
+ * A product screenshot shown as a floating window on a branded panel. The
+ * window is anchored at its top-left and runs off the panel's right and bottom
+ * edges, so put the most important part of the screenshot in its top-left.
+ */
+export type ShowcaseVisual = {
+  kind: "showcase";
+  screenshot: { src: string; width: number; height: number; alt: string };
+  /** Primary brand colour and a deeper shade of it. */
+  tint: string;
+  tintDeep: string;
+};
+
 export type Product = {
   slug: string;
   name: string;
@@ -34,7 +47,7 @@ export type Product = {
   description: string;
   href: string;
   linkLabel: string;
-  visual: BrandVisual | ImageVisual;
+  visual: BrandVisual | ImageVisual | ShowcaseVisual;
 };
 
 export const products: Product[] = [
@@ -59,6 +72,28 @@ export const products: Product[] = [
       tint: "#e85d04",
       tintDeep: "#a33602",
       caption: "potlly.com",
+    },
+  },
+  {
+    slug: "potlly-business",
+    name: "Potlly for Business",
+    categories: ["Food business", "Software"],
+    description:
+      "One system for food businesses to take orders and payments, track inventory and food costs, manage staff, and see how the business is performing.",
+    href: "https://business.potlly.com",
+    linkLabel: "Visit Potlly for Business",
+    // The screenshot is the one published on potlly.com/business (sample
+    // data); the blue is the dashboard's own accent colour.
+    visual: {
+      kind: "showcase",
+      screenshot: {
+        src: "/products/potlly-business-dashboard.webp",
+        width: 1800,
+        height: 975,
+        alt: "The Potlly for Business dashboard on its Reports page, showing net sales, orders, average order and total collected above a day-by-day sales table",
+      },
+      tint: "#2563eb",
+      tintDeep: "#1a3a9e",
     },
   },
 ];

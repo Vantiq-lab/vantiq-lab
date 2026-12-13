@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun --bun run lint)",
+      "Bash(bun --bun run check)",
+      "Bash(bun --bun run build)",
+      "Bash(bun --bun run format)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(bunx prettier:*)",
+      "Bash(bunx eslint:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)"
+    ]
+  },
+  "attribution": false,
+  "launch": {
+    "configurations": [
+      {
+        "name": "vantiq-lab",
+        "runtimeExecutable": "npm",
+        "runtimeArgs": ["run", "dev", "--", "--port", "3210"],
+        "port": 3210
+      }
+    ]
+  }
+}

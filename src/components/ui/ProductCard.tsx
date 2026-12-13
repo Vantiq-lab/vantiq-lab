@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import type { BrandVisual, ImageVisual, Product } from "@/data/products";
+import type { BrandVisual, ImageVisual, Product, ShowcaseVisual } from "@/data/products";
 import { Button } from "./Button";
 import styles from "./ProductCard.module.css";
 
@@ -43,6 +43,39 @@ function ImagePanel({ visual }: { visual: ImageVisual }) {
   );
 }
 
+function ShowcasePanel({ visual }: { visual: ShowcaseVisual }) {
+  const { screenshot } = visual;
+  return (
+    <div
+      className={`${styles.brand} ${styles.showcase}`}
+      style={{ "--tint": visual.tint, "--tint-deep": visual.tintDeep } as CSSProperties}
+    >
+      <div aria-hidden="true" className={styles.rings} />
+      <div className={styles.window}>
+        <Image
+          src={screenshot.src}
+          width={screenshot.width}
+          height={screenshot.height}
+          alt={screenshot.alt}
+          loading="lazy"
+          sizes="(min-width: 1024px) 960px, 190vw"
+        />
+      </div>
+    </div>
+  );
+}
+
+function Visual({ visual }: { visual: Product["visual"] }) {
+  switch (visual.kind) {
+    case "brand":
+      return <BrandPanel visual={visual} />;
+    case "image":
+      return <ImagePanel visual={visual} />;
+    case "showcase":
+      return <ShowcasePanel visual={visual} />;
+  }
+}
+
 /**
  * One product in the portfolio. The layout is the same for every product; the
  * visual panel adapts to whichever asset type the product provides.
@@ -81,11 +114,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
       </div>
 
       <div className="order-first border-b border-line lg:order-last lg:col-span-7 lg:border-b-0 lg:border-l">
-        {product.visual.kind === "brand" ? (
-          <BrandPanel visual={product.visual} />
-        ) : (
-          <ImagePanel visual={product.visual} />
-        )}
+        <Visual visual={product.visual} />
       </div>
     </article>
   );
